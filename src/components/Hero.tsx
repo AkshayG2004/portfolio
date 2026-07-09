@@ -32,37 +32,10 @@ const Hero = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10 font-body"
         >
-          A Computer Science Engineering student and software developer with hands-on
-          experience in software integration and Meter Data Management Systems.
+          Computer Science & Engineering student who enjoys turning ideas into software that people can actually use.
+           Passionate about full-stack development, AI, and building practical solutions to real-world problems.
         </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
-          className="flex gap-4 justify-center"
-        >
-          <button
-            onClick={() =>
-              document
-                .getElementById("projects")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-            className="font-display px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
-          >
-            View Work
-          </button>
-          <button
-            onClick={() =>
-              document
-                .getElementById("contact")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-            className="font-display px-8 py-3 rounded-lg border border-border text-foreground font-semibold hover:border-primary/50 transition-colors"
-          >
-            Contact Me
-          </button>
-        </motion.div>
       </div>
 
       <motion.div

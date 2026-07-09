@@ -1,44 +1,69 @@
 import { motion } from "framer-motion";
+import {
+  Code2,
+  Monitor,
+  Database,
+  Wrench,
+  Cloud,
+  Users,
+} from "lucide-react";
 
 const skillGroups = [
   {
-    category: "Programming & Web",
-    skills: [
-      "Java",
-      "Python",
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "React.js",
-    ],
+    icon: Code2,
+    title: "Programming",
+    skills: ["Java", "Python", "JavaScript", "HTML5", "CSS3"],
   },
   {
-    category: "Frameworks & Libraries",
+    icon: Monitor,
+    title: "Frontend",
     skills: [
       "React.js",
       "Tailwind CSS",
       "Framer Motion",
+      "Responsive Design",
     ],
   },
   {
-    category: "Databases",
+    icon: Database,
+    title: "Backend & Database",
     skills: [
       "SQL",
       "MySQL",
       "MongoDB",
+      "REST APIs",
     ],
   },
   {
-    category: "Tools & Platforms",
+    icon: Wrench,
+    title: "Tools",
     skills: [
       "Git",
       "GitHub",
-      "Visual Studio Code",
+      "VS Code",
+      "Postman",
       "Eclipse",
       "PyCharm",
       "Jupyter Notebook",
-      "Postman",
-      "Netlify",
+    ],
+  },
+  {
+    icon: Cloud,
+    title: "Operating Systems",
+    skills: [
+      "Windows",
+      "Linux",
+    ],
+  },
+  {
+    icon: Users,
+    title: "Professional",
+    skills: [
+      "Problem Solving",
+      "Teamwork",
+      "Communication",
+      "Continuous Learning",
+      "Agile",
     ],
   },
 ];
@@ -46,50 +71,75 @@ const skillGroups = [
 const Skills = () => {
   return (
     <section id="skills" className="py-24 md:py-32 px-6">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
+
         {/* Heading */}
+
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
+          className="mb-16"
         >
-          <p className="text-primary font-display text-sm tracking-[0.3em] uppercase mb-3">
+          <p className="text-primary uppercase tracking-[0.35em] text-sm font-semibold mb-3">
             Expertise
           </p>
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-12">
+
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground">
             Skills & Technologies
           </h2>
         </motion.div>
 
-        {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {skillGroups.map((group, i) => (
-            <motion.div
-              key={group.category}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="p-6 rounded-xl bg-card border border-border"
-            >
-              <h3 className="font-display text-lg font-semibold text-primary mb-5">
-                {group.category}
-              </h3>
+        {/* Grid */}
 
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="text-sm font-body px-4 py-2 rounded-lg bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          {skillGroups.map((group, index) => {
+            const Icon = group.icon;
+
+            return (
+              <motion.div
+                key={group.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.1,
+                }}
+                whileHover={{
+                  y: -5,
+                }}
+                className="rounded-2xl border border-border bg-card/40 backdrop-blur-sm p-6 transition-all hover:border-primary/30"
+              >
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
+                  <Icon className="text-primary" size={22} />
+                </div>
+
+                <h3 className="text-xl font-semibold mb-5">
+                  {group.title}
+                </h3>
+
+                <div className="flex flex-wrap gap-2">
+
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+
+                </div>
+
+              </motion.div>
+            );
+          })}
+
         </div>
+
       </div>
     </section>
   );

@@ -10,7 +10,7 @@ const Footer = () => {
 
         <div className="flex gap-5">
           <a
-            href="#"
+            href="https://github.com/AkshayG2004"
             className="text-muted-foreground hover:text-primary"
             target="_blank"
             rel="noopener noreferrer"

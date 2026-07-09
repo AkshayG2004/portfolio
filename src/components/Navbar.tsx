@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const navItems = ["About", "Projects", "Skills", "Contact"];
+const navItems: string[] = [];
 
 const Navbar = () => {
   const scrollTo = (id: string) => {
@@ -17,18 +17,6 @@ const Navbar = () => {
       <span className="font-display text-xl font-bold text-gradient cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
         Portfolio
       </span>
-      <ul className="hidden md:flex gap-8">
-        {navItems.map((item) => (
-          <li key={item}>
-            <button
-              onClick={() => scrollTo(item)}
-              className="font-display text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300"
-            >
-              {item}
-            </button>
-          </li>
-        ))}
-      </ul>
     </motion.nav>
   );
 };
